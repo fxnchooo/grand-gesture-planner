@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Grand Gesture Planner</title>
+  <style>
+    :root{--bg:#fff7f8;--panel:rgba(255,255,255,.87);--ink:#24151a;--muted:#765f66;--line:rgba(94,35,54,.15);--accent:#d6336c;--accent2:#7c3aed;--soft:#ffe3ec;--good:#0f766e;--warn:#b45309;--bad:#be123c;--shadow:0 22px 70px rgba(85,21,45,.14);--radius:24px;--sans:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    *{box-sizing:border-box}body{margin:0;font-family:var(--sans);color:var(--ink);min-height:100vh;background:radial-gradient(circle at top left,#ffd8e6 0,rgba(255,216,230,0) 34rem),radial-gradient(circle at top right,#efe2ff 0,rgba(239,226,255,0) 30rem),linear-gradient(135deg,#fff7f8,#fffaf2)}
+    a{color:#9f1239;text-decoration:none}a:hover{text-decoration:underline}.wrap{width:min(1220px,calc(100vw - 32px));margin:0 auto;padding:32px 0 56px}.hero,.grid{display:grid;grid-template-columns:1fr 1.25fr;gap:24px;align-items:start}.hero{grid-template-columns:1.1fr .9fr;margin-bottom:24px;align-items:stretch}.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);backdrop-filter:blur(14px)}.hero-main{padding:34px;position:relative;overflow:hidden}.hero-main:after{content:"♡";position:absolute;right:26px;top:14px;font-size:94px;color:rgba(214,51,108,.10);transform:rotate(12deg)}.eyebrow{display:inline-flex;gap:8px;align-items:center;background:var(--soft);color:#9f1239;border:1px solid rgba(214,51,108,.18);border-radius:999px;padding:8px 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;font-weight:900;margin-bottom:18px}h1{font-size:clamp(38px,6vw,72px);line-height:.93;margin:0 0 16px;letter-spacing:-.07em}.subtitle{color:var(--muted);font-size:18px;line-height:1.55;margin:0;max-width:760px}.side{display:grid;gap:16px}.mini{padding:22px}.mini h3{margin:0 0 8px}.mini p{margin:0;color:var(--muted);line-height:1.5}.form{padding:24px;position:sticky;top:18px}.form h2,.result-card h2{margin:0 0 8px;font-size:24px;letter-spacing:-.03em}.helper{font-size:14px;line-height:1.5;color:var(--muted);margin:0 0 20px}.field{margin-bottom:17px}label{display:block;font-weight:900;margin-bottom:8px;font-size:14px}input[type=text],select,textarea{width:100%;border:1px solid var(--line);background:rgba(255,255,255,.9);color:var(--ink);border-radius:15px;padding:12px 13px;font:inherit;outline:none}textarea{min-height:86px;resize:vertical;line-height:1.45}input:focus,select:focus,textarea:focus{border-color:rgba(214,51,108,.55);box-shadow:0 0 0 4px rgba(214,51,108,.10)}.inline{display:grid;grid-template-columns:1fr 1fr;gap:10px}.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{position:relative}.chip input{position:absolute;opacity:0;pointer-events:none}.chip span{display:inline-flex;border:1px solid var(--line);background:rgba(255,255,255,.78);border-radius:999px;padding:9px 12px;color:#654b54;font-weight:850;font-size:13px;cursor:pointer;user-select:none;transition:.16s ease}.chip input:checked+span{background:linear-gradient(135deg,var(--accent),var(--accent2));color:#fff;border-color:transparent;transform:translateY(-1px)}.toggle-row{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);line-height:1.4}.toggle-row input{margin-top:3px}.actions{display:grid;gap:10px;margin-top:18px}button{border:0;border-radius:16px;padding:13px 16px;font-family:inherit;font-weight:950;font-size:15px;cursor:pointer;transition:.12s ease}button:hover{transform:translateY(-1px)}.primary{background:linear-gradient(135deg,#e11d48,#7c3aed);color:#fff;box-shadow:0 14px 30px rgba(214,51,108,.26)}.secondary{background:rgba(255,255,255,.72);border:1px solid var(--line);color:#9f1239}.results{display:grid;gap:18px}.result-card{padding:24px;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.empty{text-align:center;padding:46px 24px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:22px;margin-bottom:8px}.status{display:flex;align-items:center;gap:10px;padding:14px 16px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.7);margin-bottom:14px;color:var(--muted);line-height:1.45}.dot{width:11px;height:11px;border-radius:999px;background:var(--warn);flex:0 0 auto}.dot.good{background:var(--good)}.dot.bad{background:var(--bad)}.topline{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}.badge{display:inline-flex;align-items:center;gap:7px;background:#fff0f5;border:1px solid rgba(214,51,108,.18);color:#9f1239;border-radius:999px;padding:8px 12px;font-weight:950;font-size:13px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{display:inline-flex;background:rgba(255,255,255,.76);border:1px solid var(--line);border-radius:999px;padding:7px 10px;color:#694b55;font-weight:850;font-size:12px}.plan-title{font-size:34px;letter-spacing:-.05em;line-height:1.04;margin:0 0 6px}.lead{margin:0;color:var(--muted);line-height:1.55}.section{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}.section h3{margin:0 0 12px;font-size:18px;letter-spacing:-.02em}.place-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.place-card{border:1px solid var(--line);border-radius:18px;background:rgba(255,255,255,.72);padding:16px;box-shadow:none}.place-card h4{margin:0 0 4px;font-size:17px}.meta{color:var(--muted);font-size:13px;line-height:1.4;margin:0 0 10px}.reason{font-size:14px;line-height:1.45;margin:0 0 12px}.links{display:flex;flex-wrap:wrap;gap:8px}.link-btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--line);border-radius:12px;background:#fff;padding:8px 10px;font-size:12px;font-weight:950;color:#9f1239;text-decoration:none}.score-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}.score-pill{border:1px solid var(--line);border-radius:14px;background:#fff;padding:9px 10px;font-size:13px;color:var(--muted)}.score-pill strong{display:block;color:var(--ink);font-size:15px}.timeline{display:grid;gap:10px}.time-item{display:grid;grid-template-columns:92px 1fr;gap:12px;padding:13px;border:1px solid var(--line);background:rgba(255,255,255,.62);border-radius:16px}.time{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;color:#9f1239;font-size:13px;font-weight:950}.time-item strong{display:block;margin-bottom:3px}.time-item p{margin:0;color:var(--muted);line-height:1.45}.script{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;line-height:1.55;color:#44323a;position:relative}.script:before{content:"“";font-size:54px;position:absolute;top:-10px;left:12px;color:rgba(214,51,108,.16);font-family:serif}.script p{margin:0;padding-left:18px}.warning{border-left:4px solid var(--warn);background:rgba(255,247,237,.86);border-radius:14px;padding:13px 14px;color:#7c2d12;line-height:1.45}.goodbox{border-left-color:var(--good);background:rgba(240,253,250,.88);color:#134e4a}.footer-note{color:var(--muted);font-size:13px;line-height:1.5;text-align:center;padding-top:18px}details{border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.58);padding:12px}summary{font-weight:900;cursor:pointer;color:#654b54}
+    @media(max-width:1000px){.hero,.grid{grid-template-columns:1fr}.form{position:static}.place-grid,.inline,.score-row{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <section class="hero">
+    <div class="card hero-main">
+      <div class="eyebrow">Consumer-ready · no API key setup</div>
+      <h1>Grand Gesture Planner</h1>
+      <p class="subtitle">Users only answer the questionnaire. Live place data is fetched through a backend, so consumers never see or enter an API key.</p>
+    </div>
+    <div class="side">
+      <div class="card mini"><h3>Live recommendations</h3><p>Venue searches are generated from intent: privacy, vibe, food, location, weather, and budget.</p></div>
+      <div class="card mini"><h3>Reliability labels</h3><p>Places are scored by operational status, ratings, review count, hours, website, phone, distance, and intent fit.</p></div>
+    </div>
+  </section>
+
+  <main class="grid">
+    <aside class="card form">
+      <h2>Build the plan</h2>
+      <p class="helper">This frontend calls <code>/api/plan</code>. The Google key lives on the server, not in the browser.</p>
+
+      <div class="field"><label for="occasion">Occasion</label><select id="occasion"><option value="girlfriend">Ask her to be my girlfriend</option><option value="birthday">Birthday surprise</option><option value="anniversary">Anniversary / special date</option><option value="apology">Apology / make-it-up date</option><option value="justbecause">Just because / cute surprise</option></select></div>
+
+      <div class="field"><label for="areaKey">Preferred area</label><select id="areaKey"><option value="taipei">Taipei overall</option><option value="xinyi">Xinyi / Taipei 101</option><option value="daan">Da’an / Zhongxiao Dunhua</option><option value="zhongshan">Zhongshan / Taipei Main</option><option value="ximen">Ximen / Wanhua</option><option value="banqiao">Banqiao / New Taipei</option><option value="taoyuan">Taoyuan / Taoyuan HSR</option><option value="custom">Custom location</option></select></div>
+
+      <div class="inline">
+        <div class="field"><label for="customPlace">Custom location</label><input type="text" id="customPlace" placeholder="e.g., Miniatures Museum Taipei"/></div>
+        <div class="field"><label for="radius">Radius</label><select id="radius"><option value="2000">2 km</option><option value="4000" selected>4 km</option><option value="7000">7 km</option><option value="12000">12 km</option></select></div>
+      </div>
+
+      <div class="inline">
+        <div class="field"><label for="budget">Budget</label><select id="budget"><option value="low">Under NT$1,500</option><option value="mid" selected>NT$1,500–5,000</option><option value="premium">NT$5,000–10,000</option><option value="luxury">NT$10,000+</option></select></div>
+        <div class="field"><label for="privacy">Privacy</label><select id="privacy"><option value="private">Private / semi-private</option><option value="balanced" selected>Balanced</option><option value="public">Public / cinematic</option></select></div>
+      </div>
+
+      <div class="inline">
+        <div class="field"><label for="weather">Weather / timing</label><select id="weather"><option value="rain">Rainy / indoor needed</option><option value="normal" selected>Normal weather</option><option value="hot">Too hot / avoid walking</option><option value="night">Night plan</option></select></div>
+        <div class="field"><label class="toggle-row" style="margin-top:30px"><input type="checkbox" id="openNow"> Only places open now</label></div>
+      </div>
+
+      <div class="field"><label>Her vibe</label><div class="chips" id="vibes"><label class="chip"><input type="checkbox" value="shy" checked><span>Shy</span></label><label class="chip"><input type="checkbox" value="romantic" checked><span>Romantic</span></label><label class="chip"><input type="checkbox" value="cute"><span>Cute</span></label><label class="chip"><input type="checkbox" value="elegant"><span>Elegant</span></label><label class="chip"><input type="checkbox" value="artsy"><span>Artsy</span></label><label class="chip"><input type="checkbox" value="foodie"><span>Foodie</span></label><label class="chip"><input type="checkbox" value="luxury"><span>Luxury</span></label><label class="chip"><input type="checkbox" value="playful"><span>Playful</span></label></div></div>
+
+      <div class="field"><label>Food preference</label><div class="chips" id="food"><label class="chip"><input type="checkbox" value="western" checked><span>Western</span></label><label class="chip"><input type="checkbox" value="dessert" checked><span>Dessert</span></label><label class="chip"><input type="checkbox" value="coffee"><span>Coffee</span></label><label class="chip"><input type="checkbox" value="steak"><span>Steak</span></label><label class="chip"><input type="checkbox" value="brunch"><span>Brunch</span></label><label class="chip"><input type="checkbox" value="drinks"><span>Drinks</span></label><label class="chip"><input type="checkbox" value="italian"><span>Italian</span></label></div></div>
+
+      <div class="field"><label class="toggle-row"><input type="checkbox" id="includeSuppliers" checked> Include flowers/cake suppliers</label></div>
+
+      <div class="field"><label for="notes">Extra intent</label><textarea id="notes" placeholder="Example: She hates crowds. I want flowers and cake. Avoid Asian cuisine. Needs to be cute but not cringe."></textarea></div>
+
+      <div class="actions"><button class="primary" onclick="generatePlan()">Generate live plan</button><button class="secondary" onclick="presetPrivate()">Preset: private girlfriend proposal</button><button class="secondary" onclick="window.print()">Print / save as PDF</button></div>
+    </aside>
+
+    <section class="results" id="results">
+      <div class="result-card empty"><strong>Ready.</strong>Choose the situation and generate a live, place-based plan.</div>
+    </section>
+  </main>
+
+  <p class="footer-note">For serious bookings, always confirm final details through the venue’s Maps page, website, or phone. The app flags uncertain results instead of pretending they are guaranteed.</p>
+</div>
+
+<script>
+function selected(id){return [...document.querySelectorAll(`#${id} input:checked`)].map(x=>x.value)}
+function formState(){return{occasion:val("occasion"),areaKey:val("areaKey"),customPlace:val("customPlace"),radius:Number(val("radius")),budget:val("budget"),privacy:val("privacy"),weather:val("weather"),vibes:selected("vibes"),food:selected("food"),openNow:document.getElementById("openNow").checked,includeSuppliers:document.getElementById("includeSuppliers").checked,notes:val("notes")}}
+function val(id){return document.getElementById(id).value}
+
+async function generatePlan(){
+  const results=document.getElementById("results");
+  results.innerHTML=`<div class="result-card"><div class="status"><span class="dot"></span><div><strong>Fetching live recommendations…</strong><br>Building search strategy, checking Google Places, and scoring venue reliability.</div></div></div>`;
+  try{
+    const response=await fetch("/api/plan",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(formState())});
+    const data=await response.json();
+    if(!response.ok||!data.ok)throw new Error(data.error||data.detail||"Request failed");
+    renderPlan(data);
+  }catch(error){
+    results.innerHTML=`<div class="result-card"><div class="status"><span class="dot bad"></span><div><strong>Could not generate live plan.</strong><br>${escapeHTML(error.message)}</div></div><div class="section"><h3>Likely reason</h3><div class="warning">The backend is not deployed yet, or the app owner has not set the GOOGLE_MAPS_API_KEY environment variable.</div></div></div>`;
+  }
+}
+
+function renderPlan(data){
+  const p=data.plan;
+  const results=document.getElementById("results");
+  results.innerHTML=`<article class="result-card">
+    <div class="topline"><span class="badge">Live results · ${data.totalUniquePlaces} unique places</span><div class="tags"><span class="tag">${escapeHTML(data.input.area.label)}</span><span class="tag">${escapeHTML(data.input.privacy)}</span><span class="tag">${escapeHTML(data.input.budget)}</span><span class="tag">${escapeHTML(data.input.weather)}</span></div></div>
+    <h2 class="plan-title">${escapeHTML(p.concept)}</h2>
+    <p class="lead">Main anchor: <strong>${escapeHTML(p.anchor?.name||"No anchor found")}</strong>${p.food?`, paired with <strong>${escapeHTML(p.food.name)}</strong>`:""}. Results come from live Google Places data through the backend.</p>
+    <div class="section"><h3>Recommended plan</h3><div class="timeline">${(p.timeline||[]).map(t=>`<div class="time-item"><div class="time">${escapeHTML(t.time)}</div><div><strong>${escapeHTML(t.title)}</strong><p>${escapeHTML(t.detail)}</p></div></div>`).join("")}</div></div>
+    <div class="section"><h3>Top matched places</h3><div class="place-grid">${placeCards(uniqueById([p.anchor,p.food,p.supplier,...data.allPlaces].filter(Boolean)).slice(0,8))}</div></div>
+    <div class="section"><h3>What to say</h3><div class="script"><p>${escapeHTML(p.script)}</p></div></div>
+    <div class="section"><h3>Texts</h3><div class="timeline"><div class="time-item"><div class="time">Before</div><div><strong>Send this</strong><p>${escapeHTML(p.beforeText)}</p></div></div><div class="time-item"><div class="time">After</div><div><strong>Send this</strong><p>${escapeHTML(p.afterText)}</p></div></div></div></div>
+    <div class="section"><h3>Reliability + risk filter</h3><div class="warning ${p.anchor?.confidence>=72?"goodbox":""}">Primary place confidence: <strong>${escapeHTML(p.anchor?.confidenceLabel||"N/A")}</strong>${p.anchor?` (${p.anchor.confidence}/100 reliability, ${p.anchor.intentScore}/100 intent fit).`:""} ${escapeHTML(p.riskWarning)}</div></div>
+    <div class="section"><h3>Search transparency</h3><details><summary>Show generated searches</summary><div class="links" style="margin-top:12px">${p.searchTransparency.map(s=>`<a class="link-btn" href="${s.mapsSearchUrl}" target="_blank" rel="noopener">${escapeHTML(s.bucket)}</a>`).join("")}</div></details></div>
+  </article>`;
+}
+
+function placeCards(list){return list.map(x=>`<div class="place-card"><h4>${escapeHTML(x.name)}</h4><p class="meta">${escapeHTML(x.typeName||"Place")} · ${x.rating?`★ ${Number(x.rating).toFixed(1)} (${x.userRatingCount||0})`:"No rating returned"} · ${escapeHTML(x.priceLevel||"price n/a")}</p><p class="meta">${escapeHTML(x.shortAddress||x.address||"Address not returned")}${x.distanceKm!=null?` · ${Number(x.distanceKm).toFixed(1)} km`:``}</p><div class="score-row"><div class="score-pill"><strong>${x.totalScore}/100</strong>Overall match</div><div class="score-pill"><strong>${escapeHTML(x.confidenceLabel)}</strong>${x.confidence}/100 reliability</div></div><p class="reason">${explain(x)}</p><div class="tags">${(x.reasons||[]).slice(0,5).map(r=>`<span class="tag">${escapeHTML(r)}</span>`).join("")}</div>${x.warnings?.length?`<p class="meta" style="margin-top:10px;">Check: ${escapeHTML(x.warnings.slice(0,3).join(", "))}</p>`:""}<div class="links" style="margin-top:12px"><a class="link-btn" href="${x.maps}" target="_blank" rel="noopener">Google Maps</a>${x.website?`<a class="link-btn" href="${x.website}" target="_blank" rel="noopener">Website</a>`:""}${x.phone?`<span class="link-btn">${escapeHTML(x.phone)}</span>`:""}</div></div>`).join("")}
+function explain(x){const parts=[];(x.reasons||[]).forEach(r=>{if(["privacy match","weather-safe","premium/elegant fit","artsy fit","cute fit","budget fit","operational","high rating"].includes(r))parts.push(r)});return`Why it fits: ${parts.length?parts.join(", "):"matched through live query relevance"}. Search source: ${escapeHTML((x.query||"").split(";")[0])}.`}
+function uniqueById(arr){const m=new Map();arr.forEach(x=>{if(x&&!m.has(x.id))m.set(x.id,x)});return[...m.values()]}
+function presetPrivate(){document.getElementById("occasion").value="girlfriend";document.getElementById("areaKey").value="taipei";document.getElementById("budget").value="mid";document.getElementById("privacy").value="private";document.getElementById("weather").value="rain";setChecks("vibes",["shy","romantic","cute"]);setChecks("food",["western","dessert","coffee"]);document.getElementById("includeSuppliers").checked=true;document.getElementById("notes").value="Private, cute, romantic, not public. Include flowers and maybe cake. Avoid overly crowded places."}
+function setChecks(id,values){document.querySelectorAll(`#${id} input`).forEach(i=>i.checked=values.includes(i.value))}
+function escapeHTML(str){return String(str??"").replace(/[&<>'"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;","'":"&#039;",'"':"&quot;"}[c]))}
+</script>
+</body>
+</html>
